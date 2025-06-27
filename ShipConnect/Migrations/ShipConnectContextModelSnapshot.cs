@@ -274,7 +274,7 @@ namespace ShipConnect.Migrations
                     b.Property<bool>("IsPrimary")
                         .HasColumnType("bit");
 
-                    b.Property<int>("ShippingCompanyId")
+                    b.Property<int?>("ShippingCompanyId")
                         .HasColumnType("int");
 
                     b.Property<int?>("StartUpId")
@@ -477,6 +477,9 @@ namespace ShipConnect.Migrations
 
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsConfirmed")
+                        .HasColumnType("bit");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
@@ -781,7 +784,8 @@ namespace ShipConnect.Migrations
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Website")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.HasKey("Id");
 
@@ -804,7 +808,8 @@ namespace ShipConnect.Migrations
 
                     b.Property<string>("CompanyName")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
@@ -835,7 +840,8 @@ namespace ShipConnect.Migrations
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Website")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.HasKey("Id");
 
@@ -862,7 +868,13 @@ namespace ShipConnect.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<string>("Latitude")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Location")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Longitude")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Notes")
@@ -941,12 +953,12 @@ namespace ShipConnect.Migrations
                     b.HasOne("ShipConnect.Models.ShippingCompany", "ShippingCompany")
                         .WithMany("BankAccounts")
                         .HasForeignKey("ShippingCompanyId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("ShipConnect.Models.StartUp", "StartUp")
                         .WithMany("BankAccount")
-                        .HasForeignKey("StartUpId");
+                        .HasForeignKey("StartUpId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("ShippingCompany");
 
