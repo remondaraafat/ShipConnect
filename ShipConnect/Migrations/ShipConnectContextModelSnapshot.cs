@@ -204,9 +204,6 @@ namespace ShipConnect.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("Role")
-                        .HasColumnType("int");
-
                     b.Property<string>("SecurityStamp")
                         .HasColumnType("nvarchar(max)");
 
@@ -274,12 +271,6 @@ namespace ShipConnect.Migrations
                     b.Property<bool>("IsPrimary")
                         .HasColumnType("bit");
 
-                    b.Property<int?>("ShippingCompanyId")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("StartUpId")
-                        .HasColumnType("int");
-
                     b.Property<string>("SwiftCode")
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
@@ -287,11 +278,13 @@ namespace ShipConnect.Migrations
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
                     b.HasKey("Id");
 
-                    b.HasIndex("ShippingCompanyId");
-
-                    b.HasIndex("StartUpId");
+                    b.HasIndex("UserId");
 
                     b.ToTable("BankAccounts");
                 });
@@ -335,12 +328,6 @@ namespace ShipConnect.Migrations
                     b.Property<int?>("ShipmentId")
                         .HasColumnType("int");
 
-                    b.Property<int?>("ShippingCompanyId")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("StartUpId")
-                        .HasColumnType("int");
-
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
@@ -351,10 +338,6 @@ namespace ShipConnect.Migrations
                     b.HasIndex("SenderId");
 
                     b.HasIndex("ShipmentId");
-
-                    b.HasIndex("ShippingCompanyId");
-
-                    b.HasIndex("StartUpId");
 
                     b.ToTable("ChatMessages");
                 });
@@ -414,9 +397,6 @@ namespace ShipConnect.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("ApplicationUserId")
-                        .HasColumnType("nvarchar(450)");
-
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
@@ -448,8 +428,6 @@ namespace ShipConnect.Migrations
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("ApplicationUserId");
 
                     b.HasIndex("ShipmentId");
 
@@ -487,13 +465,8 @@ namespace ShipConnect.Migrations
                     b.Property<string>("Notes")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("PayeeId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<string>("PayerId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
+                    b.Property<int>("OfferId")
+                        .HasColumnType("int");
 
                     b.Property<DateTime>("PaymentDate")
                         .HasColumnType("datetime2");
@@ -501,16 +474,13 @@ namespace ShipConnect.Migrations
                     b.Property<int>("PaymentMethod")
                         .HasColumnType("int");
 
-                    b.Property<int>("ShipmentId")
+                    b.Property<int>("ReceiverBankAccountId")
                         .HasColumnType("int");
 
-                    b.Property<int?>("ShippingCompanyId")
+                    b.Property<int>("SenderBankAccountId")
                         .HasColumnType("int");
 
-                    b.Property<int>("ShippingOfferId")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("StartUpId")
+                    b.Property<int?>("ShipmentId")
                         .HasColumnType("int");
 
                     b.Property<int>("Status")
@@ -521,17 +491,11 @@ namespace ShipConnect.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("PayeeId");
+                    b.HasIndex("ReceiverBankAccountId");
 
-                    b.HasIndex("PayerId");
+                    b.HasIndex("SenderBankAccountId");
 
                     b.HasIndex("ShipmentId");
-
-                    b.HasIndex("ShippingCompanyId");
-
-                    b.HasIndex("ShippingOfferId");
-
-                    b.HasIndex("StartUpId");
 
                     b.ToTable("Payments");
                 });
@@ -548,6 +512,9 @@ namespace ShipConnect.Migrations
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");
 
+                    b.Property<int>("CompanyId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
@@ -557,31 +524,26 @@ namespace ShipConnect.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
-                    b.Property<string>("RatedUserId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
+                    b.Property<int>("OfferId")
+                        .HasColumnType("int");
 
                     b.Property<int>("Score")
                         .HasColumnType("int");
 
-                    b.Property<int>("ShipmentId")
+                    b.Property<int>("StartUpId")
                         .HasColumnType("int");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("UserId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
-
                     b.HasKey("Id");
 
-                    b.HasIndex("RatedUserId");
+                    b.HasIndex("CompanyId");
 
-                    b.HasIndex("ShipmentId");
-
-                    b.HasIndex("UserId", "RatedUserId", "ShipmentId")
+                    b.HasIndex("OfferId")
                         .IsUnique();
+
+                    b.HasIndex("StartUpId");
 
                     b.ToTable("Ratings");
                 });
@@ -646,9 +608,6 @@ namespace ShipConnect.Migrations
                     b.Property<DateTime?>("ActualDelivery")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("ApplicationUserId")
-                        .HasColumnType("nvarchar(450)");
-
                     b.Property<string>("Code")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -692,9 +651,6 @@ namespace ShipConnect.Migrations
                     b.Property<DateTime?>("SentDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<int?>("ShippingCompanyId")
-                        .HasColumnType("int");
-
                     b.Property<int>("ShippingScope")
                         .HasColumnType("int");
 
@@ -718,11 +674,7 @@ namespace ShipConnect.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ApplicationUserId");
-
                     b.HasIndex("ReceiverId");
-
-                    b.HasIndex("ShippingCompanyId");
 
                     b.HasIndex("StartupId");
 
@@ -881,6 +833,9 @@ namespace ShipConnect.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
+                    b.Property<int>("ShipingCompanyId")
+                        .HasColumnType("int");
+
                     b.Property<int>("ShipmentId")
                         .HasColumnType("int");
 
@@ -891,6 +846,8 @@ namespace ShipConnect.Migrations
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ShipingCompanyId");
 
                     b.HasIndex("ShipmentId");
 
@@ -950,19 +907,13 @@ namespace ShipConnect.Migrations
 
             modelBuilder.Entity("ShipConnect.Models.BankAccount", b =>
                 {
-                    b.HasOne("ShipConnect.Models.ShippingCompany", "ShippingCompany")
+                    b.HasOne("ShipConnect.Models.ApplicationUser", "User")
                         .WithMany("BankAccounts")
-                        .HasForeignKey("ShippingCompanyId")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
-                    b.HasOne("ShipConnect.Models.StartUp", "StartUp")
-                        .WithMany("BankAccount")
-                        .HasForeignKey("StartUpId")
-                        .OnDelete(DeleteBehavior.Restrict);
-
-                    b.Navigation("ShippingCompany");
-
-                    b.Navigation("StartUp");
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("ShipConnect.Models.ChatMessage", b =>
@@ -982,14 +933,6 @@ namespace ShipConnect.Migrations
                     b.HasOne("ShipConnect.Models.Shipment", "Shipment")
                         .WithMany("ChatMessages")
                         .HasForeignKey("ShipmentId");
-
-                    b.HasOne("ShipConnect.Models.ShippingCompany", null)
-                        .WithMany("SentMessages")
-                        .HasForeignKey("ShippingCompanyId");
-
-                    b.HasOne("ShipConnect.Models.StartUp", null)
-                        .WithMany("ReceivedMessages")
-                        .HasForeignKey("StartUpId");
 
                     b.Navigation("Receiver");
 
@@ -1011,10 +954,6 @@ namespace ShipConnect.Migrations
 
             modelBuilder.Entity("ShipConnect.Models.Offer", b =>
                 {
-                    b.HasOne("ShipConnect.Models.ApplicationUser", null)
-                        .WithMany("Offers")
-                        .HasForeignKey("ApplicationUserId");
-
                     b.HasOne("ShipConnect.Models.Shipment", "Shipment")
                         .WithMany("Offers")
                         .HasForeignKey("ShipmentId")
@@ -1034,89 +973,61 @@ namespace ShipConnect.Migrations
 
             modelBuilder.Entity("ShipConnect.Models.Payment", b =>
                 {
-                    b.HasOne("ShipConnect.Models.ApplicationUser", "Payee")
+                    b.HasOne("ShipConnect.Models.BankAccount", "ReceiverBankAccount")
                         .WithMany("PaymentsReceived")
-                        .HasForeignKey("PayeeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .HasForeignKey("ReceiverBankAccountId")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("ShipConnect.Models.ApplicationUser", "Payer")
-                        .WithMany("PaymentsMade")
-                        .HasForeignKey("PayerId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                    b.HasOne("ShipConnect.Models.BankAccount", "SenderBankAccount")
+                        .WithMany("PaymentsSent")
+                        .HasForeignKey("SenderBankAccountId")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("ShipConnect.Models.Shipment", "Shipment")
+                    b.HasOne("ShipConnect.Models.Shipment", null)
                         .WithMany("Payments")
-                        .HasForeignKey("ShipmentId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("ShipmentId");
 
-                    b.HasOne("ShipConnect.Models.ShippingCompany", null)
-                        .WithMany("PaymentsReceived")
-                        .HasForeignKey("ShippingCompanyId");
+                    b.Navigation("ReceiverBankAccount");
 
-                    b.HasOne("ShipConnect.Models.Offer", "ShippingOffer")
-                        .WithMany()
-                        .HasForeignKey("ShippingOfferId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("ShipConnect.Models.StartUp", null)
-                        .WithMany("PaymentsMade")
-                        .HasForeignKey("StartUpId");
-
-                    b.Navigation("Payee");
-
-                    b.Navigation("Payer");
-
-                    b.Navigation("Shipment");
-
-                    b.Navigation("ShippingOffer");
+                    b.Navigation("SenderBankAccount");
                 });
 
             modelBuilder.Entity("ShipConnect.Models.Rating", b =>
                 {
-                    b.HasOne("ShipConnect.Models.ApplicationUser", "RatedUser")
-                        .WithMany("RatedUser")
-                        .HasForeignKey("RatedUserId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("ShipConnect.Models.Shipment", "Shipment")
+                    b.HasOne("ShipConnect.Models.ShippingCompany", "ShippingCompany")
                         .WithMany("Ratings")
-                        .HasForeignKey("ShipmentId")
+                        .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("ShipConnect.Models.ApplicationUser", "User")
-                        .WithMany("User")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                    b.HasOne("ShipConnect.Models.Offer", "Offer")
+                        .WithOne("Ratings")
+                        .HasForeignKey("ShipConnect.Models.Rating", "OfferId")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("RatedUser");
+                    b.HasOne("ShipConnect.Models.StartUp", "StartUp")
+                        .WithMany("Ratings")
+                        .HasForeignKey("StartUpId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
-                    b.Navigation("Shipment");
+                    b.Navigation("Offer");
 
-                    b.Navigation("User");
+                    b.Navigation("ShippingCompany");
+
+                    b.Navigation("StartUp");
                 });
 
             modelBuilder.Entity("ShipConnect.Models.Shipment", b =>
                 {
-                    b.HasOne("ShipConnect.Models.ApplicationUser", null)
-                        .WithMany("Shipments")
-                        .HasForeignKey("ApplicationUserId");
-
                     b.HasOne("ShipConnect.Models.Receiver", "Receiver")
                         .WithMany("Shipments")
                         .HasForeignKey("ReceiverId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.HasOne("ShipConnect.Models.ShippingCompany", "ShippingCompany")
-                        .WithMany("ShipmentsHandled")
-                        .HasForeignKey("ShippingCompanyId");
 
                     b.HasOne("ShipConnect.Models.StartUp", "Startup")
                         .WithMany("Shipments")
@@ -1126,15 +1037,13 @@ namespace ShipConnect.Migrations
 
                     b.Navigation("Receiver");
 
-                    b.Navigation("ShippingCompany");
-
                     b.Navigation("Startup");
                 });
 
             modelBuilder.Entity("ShipConnect.Models.ShippingCompany", b =>
                 {
                     b.HasOne("ShipConnect.Models.ApplicationUser", "User")
-                        .WithOne("ShippingCompanyProfile")
+                        .WithOne("ShippingCompany")
                         .HasForeignKey("ShipConnect.Models.ShippingCompany", "UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -1145,7 +1054,7 @@ namespace ShipConnect.Migrations
             modelBuilder.Entity("ShipConnect.Models.StartUp", b =>
                 {
                     b.HasOne("ShipConnect.Models.ApplicationUser", "User")
-                        .WithOne("StartupProfile")
+                        .WithOne("Startup")
                         .HasForeignKey("ShipConnect.Models.StartUp", "UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -1155,6 +1064,12 @@ namespace ShipConnect.Migrations
 
             modelBuilder.Entity("ShipConnect.Models.Tracking", b =>
                 {
+                    b.HasOne("ShipConnect.Models.ShippingCompany", "ShippingCompany")
+                        .WithMany("Trackings")
+                        .HasForeignKey("ShipingCompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("ShipConnect.Models.Shipment", "Shipment")
                         .WithMany("Trackings")
                         .HasForeignKey("ShipmentId")
@@ -1162,31 +1077,36 @@ namespace ShipConnect.Migrations
                         .IsRequired();
 
                     b.Navigation("Shipment");
+
+                    b.Navigation("ShippingCompany");
                 });
 
             modelBuilder.Entity("ShipConnect.Models.ApplicationUser", b =>
                 {
+                    b.Navigation("BankAccounts");
+
                     b.Navigation("Notifications");
-
-                    b.Navigation("Offers");
-
-                    b.Navigation("PaymentsMade");
-
-                    b.Navigation("PaymentsReceived");
-
-                    b.Navigation("RatedUser");
 
                     b.Navigation("ReceivedMessages");
 
                     b.Navigation("SentMessages");
 
-                    b.Navigation("Shipments");
+                    b.Navigation("ShippingCompany");
 
-                    b.Navigation("ShippingCompanyProfile");
+                    b.Navigation("Startup");
+                });
 
-                    b.Navigation("StartupProfile");
+            modelBuilder.Entity("ShipConnect.Models.BankAccount", b =>
+                {
+                    b.Navigation("PaymentsReceived");
 
-                    b.Navigation("User");
+                    b.Navigation("PaymentsSent");
+                });
+
+            modelBuilder.Entity("ShipConnect.Models.Offer", b =>
+                {
+                    b.Navigation("Ratings")
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("ShipConnect.Models.Receiver", b =>
@@ -1202,31 +1122,21 @@ namespace ShipConnect.Migrations
 
                     b.Navigation("Payments");
 
-                    b.Navigation("Ratings");
-
                     b.Navigation("Trackings");
                 });
 
             modelBuilder.Entity("ShipConnect.Models.ShippingCompany", b =>
                 {
-                    b.Navigation("BankAccounts");
-
-                    b.Navigation("PaymentsReceived");
-
-                    b.Navigation("SentMessages");
-
-                    b.Navigation("ShipmentsHandled");
+                    b.Navigation("Ratings");
 
                     b.Navigation("ShippingOffers");
+
+                    b.Navigation("Trackings");
                 });
 
             modelBuilder.Entity("ShipConnect.Models.StartUp", b =>
                 {
-                    b.Navigation("BankAccount");
-
-                    b.Navigation("PaymentsMade");
-
-                    b.Navigation("ReceivedMessages");
+                    b.Navigation("Ratings");
 
                     b.Navigation("Shipments");
                 });
