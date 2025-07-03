@@ -661,11 +661,6 @@ namespace ShipConnect.Migrations
                         .HasMaxLength(300)
                         .HasColumnType("nvarchar(300)");
 
-                    b.Property<string>("DestinationCity")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
                     b.Property<string>("Dimensions")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
@@ -673,11 +668,14 @@ namespace ShipConnect.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
-                    b.Property<decimal>("MinPrice")
-                        .HasColumnType("decimal(18,2)");
-
                     b.Property<string>("Packaging")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("PackagingOptions")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Price")
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("Quantity")
                         .HasColumnType("int");
@@ -685,16 +683,10 @@ namespace ShipConnect.Migrations
                     b.Property<int>("ReceiverId")
                         .HasColumnType("int");
 
-                    b.Property<string>("ReceiverNotes")
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<DateTime>("RequestedPickupDate")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("SenderAddress")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("SenderCity")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("SenderPhone")
@@ -715,11 +707,6 @@ namespace ShipConnect.Migrations
 
                     b.Property<int>("Status")
                         .HasColumnType("int");
-
-                    b.Property<string>("Title")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
 
                     b.Property<int>("TransportType")
                         .HasColumnType("int");
@@ -749,9 +736,6 @@ namespace ShipConnect.Migrations
 
                     b.Property<string>("Address")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("City")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("CompanyName")
@@ -819,9 +803,6 @@ namespace ShipConnect.Migrations
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
-
-                    b.Property<string>("City")
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("CompanyName")
                         .IsRequired()
