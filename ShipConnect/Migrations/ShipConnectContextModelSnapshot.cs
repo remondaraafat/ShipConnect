@@ -845,57 +845,6 @@ namespace ShipConnect.Migrations
                     b.ToTable("StartUps");
                 });
 
-            modelBuilder.Entity("ShipConnect.Models.Tracking", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<DateTime?>("DeletedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("Latitude")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Location")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Longitude")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Notes")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
-
-                    b.Property<int>("ShipingCompanyId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("ShipmentId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ShipingCompanyId");
-
-                    b.HasIndex("ShipmentId");
-
-                    b.ToTable("Trackings");
-                });
-
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -1104,25 +1053,6 @@ namespace ShipConnect.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("ShipConnect.Models.Tracking", b =>
-                {
-                    b.HasOne("ShipConnect.Models.ShippingCompany", "ShippingCompany")
-                        .WithMany("Trackings")
-                        .HasForeignKey("ShipingCompanyId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("ShipConnect.Models.Shipment", "Shipment")
-                        .WithMany("Trackings")
-                        .HasForeignKey("ShipmentId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Shipment");
-
-                    b.Navigation("ShippingCompany");
-                });
-
             modelBuilder.Entity("ShipConnect.Models.ApplicationUser", b =>
                 {
                     b.Navigation("BankAccounts");
@@ -1163,8 +1093,6 @@ namespace ShipConnect.Migrations
                     b.Navigation("Offers");
 
                     b.Navigation("Payments");
-
-                    b.Navigation("Trackings");
                 });
 
             modelBuilder.Entity("ShipConnect.Models.ShippingCompany", b =>
@@ -1172,8 +1100,6 @@ namespace ShipConnect.Migrations
                     b.Navigation("Ratings");
 
                     b.Navigation("ShippingOffers");
-
-                    b.Navigation("Trackings");
                 });
 
             modelBuilder.Entity("ShipConnect.Models.StartUp", b =>
