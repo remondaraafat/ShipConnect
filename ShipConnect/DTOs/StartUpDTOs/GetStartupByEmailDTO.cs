@@ -7,7 +7,7 @@ namespace ShipConnect.DTOs.StartUpDTOs
         
         public string StartupName { get; set; } = string.Empty;
 
-       
+        public string ProfileImageUrl { get; set; }
         public string? Description { get; set; }
 
         
